@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>तहक़ीक़-ए-मवज़ूआत | Tahqeeq-e-Mawdu'at</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+    }
+    .font-scale-normal { font-size: 16px; }
+    .font-scale-large { font-size: 17.5px; }
+    .font-scale-xlarge { font-size: 19px; }
+    .arabic-text {
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+      line-height: 1.95;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#faf7f0] text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 font-scale-normal w-full">
+
+  <!-- Sticky Responsive Header (Zero Horizontal Overflow on Mobile & Desktop) -->
+  <header class="sticky top-0 z-40 bg-emerald-950/95 dark:bg-slate-900/95 backdrop-blur-md text-white border-b border-amber-500/30 shadow-md w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-amber-500/20 border border-amber-400/50 flex items-center justify-center shrink-0">
+          <i data-lucide="book-open-check" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-300"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 id="brandTitle" class="text-sm sm:text-base font-extrabold tracking-tight leading-tight truncate">तहक़ीक़-ए-मवज़ूआत</h1>
+          <p id="brandSubtitle" class="text-[10px] sm:text-[11px] text-emerald-200/90 hidden md:block truncate">मनगढ़ंत कहानियाँ, जाली हदीसें और प्रामाणिक सच</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation (lg+) -->
+      <nav class="hidden lg:flex items-center gap-1" id="desktopNav">
+        <button data-tab="encyclopedia" class="nav-btn px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="library" class="w-4 h-4 shrink-0"></i> <span data-i18n="nav_encyclopedia">सभी कहानियाँ</span>
+        </button>
+        <button data-tab="punishment" class="nav-btn px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="scale" class="w-4 h-4 shrink-0"></i> <span data-i18n="nav_punishment">झूठ की सज़ा</span>
+        </button>
+        <button data-tab="history" class="nav-btn px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="history" class="w-4 h-4 shrink-0"></i> <span data-i18n="nav_history">इतिहास व कारण</span>
+        </button>
+        <button data-tab="quiz" class="nav-btn px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i> <span data-i18n="nav_quiz">क्विज़</span>
+        </button>
+        <button data-tab="bookmarks" class="nav-btn px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="bookmark" class="w-4 h-4 shrink-0"></i> <span data-i18n="nav_bookmarks">सेव</span>
+          <span id="navBookmarkCount" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/30 text-amber-200">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: 3-Language Switcher + Font + Theme -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- 3-Language Switcher -->
+        <div class="flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15" role="group" aria-label="Language Switcher">
+          <button data-lang="hi" class="lang-btn px-2 py-1 rounded-md text-[11px] font-bold transition">हिंदी</button>
+          <button data-lang="hinglish" class="lang-btn px-2 py-1 rounded-md text-[11px] font-bold transition">Hinglish</button>
+          <button data-lang="en" class="lang-btn px-2 py-1 rounded-md text-[11px] font-bold transition">EN</button>
+        </div>
+
+        <button id="fontDownBtn" title="A-" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-[11px] font-bold transition">A-</button>
+        <button id="fontUpBtn" title="A+" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-[11px] font-bold transition">A+</button>
+        <button id="themeToggleBtn" title="Theme" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+          <i data-lucide="moon" class="w-4 h-4" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet 5-Column Equal Grid Tab Bar (100% On-Screen, ZERO Horizontal Scroll) -->
+    <div class="lg:hidden border-t border-white/10 bg-emerald-950/95 dark:bg-slate-900/95 px-2 py-1.5 w-full">
+      <div class="grid grid-cols-5 gap-1 w-full" id="mobileNav">
+        <button data-tab="encyclopedia" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-semibold transition leading-tight text-center">
+          <i data-lucide="library" class="w-4 h-4 mb-0.5 shrink-0"></i>
+          <span class="truncate w-full" data-i18n="mnav_encyclopedia">कहानियाँ</span>
+        </button>
+        <button data-tab="punishment" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-semibold transition leading-tight text-center">
+          <i data-lucide="scale" class="w-4 h-4 mb-0.5 shrink-0"></i>
+          <span class="truncate w-full" data-i18n="mnav_punishment">सज़ा</span>
+        </button>
+        <button data-tab="history" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-semibold transition leading-tight text-center">
+          <i data-lucide="history" class="w-4 h-4 mb-0.5 shrink-0"></i>
+          <span class="truncate w-full" data-i18n="mnav_history">इतिहास</span>
+        </button>
+        <button data-tab="quiz" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-semibold transition leading-tight text-center">
+          <i data-lucide="help-circle" class="w-4 h-4 mb-0.5 shrink-0"></i>
+          <span class="truncate w-full" data-i18n="mnav_quiz">क्विज़</span>
+        </button>
+        <button data-tab="bookmarks" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-lg text-[10px] sm:text-xs font-semibold transition leading-tight text-center">
+          <i data-lucide="bookmark" class="w-4 h-4 mb-0.5 shrink-0"></i>
+          <span class="truncate w-full"><span data-i18n="mnav_bookmarks">सेव</span> (<span id="mobileBookmarkCount">0</span>)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative overflow-hidden bg-emerald-950 text-white border-b-4 border-amber-600/70 w-full">
+    <div class="absolute inset-0">
+      <div class="w-full h-full opacity-20" style="background-image: radial-gradient(circle at 20% 25%, #f59e0b 1px, transparent 1px), radial-gradient(circle at 80% 70%, #34d399 1px, transparent 1px); background-size: 36px 36px;"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/95 via-emerald-950/85 to-emerald-900/70 dark:from-slate-950/95 dark:via-slate-900/85 dark:to-emerald-950/75"></div>
+    </div>
+    <div class="relative max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-9">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/40 mb-3">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 shrink-0"></i> <span id="heroBadge"></span>
+        </span>
+        <h2 id="heroTitle" class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug mb-2.5 break-words"></h2>
+        <p id="heroDesc" class="text-xs sm:text-sm lg:text-base text-emerald-100/90 leading-relaxed mb-5 break-words"></p>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-2.5 sm:p-3">
+            <div class="text-lg sm:text-2xl font-extrabold text-amber-300" id="statTotal">26</div>
+            <div class="text-[11px] sm:text-xs text-emerald-100/85 leading-tight" id="statTotalLabel"></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-2.5 sm:p-3">
+            <div class="text-lg sm:text-2xl font-extrabold text-rose-300" id="statMawdu">21</div>
+            <div class="text-[11px] sm:text-xs text-emerald-100/85 leading-tight" id="statMawduLabel"></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-2.5 sm:p-3">
+            <div class="text-lg sm:text-2xl font-extrabold text-emerald-300" id="statSouthAsia">11</div>
+            <div class="text-[11px] sm:text-xs text-emerald-100/85 leading-tight" id="statSouthAsiaLabel"></div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-2.5 sm:p-3">
+            <div class="text-lg sm:text-2xl font-extrabold text-sky-300">100%</div>
+            <div class="text-[11px] sm:text-xs text-emerald-100/85 leading-tight" id="statRefLabel"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 w-full">
+
+    <!-- TAB 1: ENCYCLOPEDIA -->
+    <section id="tab-encyclopedia" class="tab-panel animate-fade-in">
+      <!-- Scope Note -->
+      <div class="mb-4 p-3 sm:p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300/70 dark:border-amber-700/50 flex items-start gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"></i>
+        <p id="scopeNoteText" class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 leading-relaxed break-words"></p>
+      </div>
+
+      <!-- Search & Filters Panel -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-3.5 sm:p-5 mb-5 space-y-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+          <div class="relative md:col-span-6 min-w-0">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchInput" class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition" />
+            <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="md:col-span-3 min-w-0">
+            <select id="regionFilter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+          <div class="md:col-span-3 min-w-0">
+            <select id="verdictFilter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+        </div>
+
+        <!-- Category Pills (Always Wrap Cleanly) -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="categoryFilters">
+          <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold transition">सभी श्रेणियाँ</button>
+          <button data-cat="seerah" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold transition">सीरत-ए-नबी ﷺ</button>
+          <button data-cat="south_asia" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold transition">दक्षिण एशिया विशेष</button>
+          <button data-cat="worship" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold transition">क़ुरआन व इबादत</button>
+          <button data-cat="prophets" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold transition">अंबिया व इज़राइलियात</button>
+          <button data-cat="society" class="cat-pill px-3 py-1.5 rounded-full text-xs font-semibold transition">समाज व अक़ीदा</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span id="resultsCountText"></span>
+          <button id="resetFiltersBtn" class="text-emerald-700 dark:text-emerald-400 font-semibold hover:underline hidden shrink-0">फ़िल्टर रीसेट करें</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 px-4">
+        <i data-lucide="search-x" class="w-11 h-11 text-slate-400 mx-auto mb-3"></i>
+        <h3 id="emptyTitle" class="text-base sm:text-lg font-bold mb-1"></h3>
+        <p id="emptyDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4"></p>
+        <button id="emptyResetBtn" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">सभी कहानियाँ दिखाएँ</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUNISHMENT IN ISLAM (Dynamic 3-Language Render) -->
+    <section id="tab-punishment" class="tab-panel hidden animate-fade-in space-y-5"></section>
+
+    <!-- TAB 3: HISTORY, MOTIVES & CHARTS (Dynamic 3-Language Render) -->
+    <section id="tab-history" class="tab-panel hidden animate-fade-in space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm min-w-0">
+          <h3 class="text-sm sm:text-base font-bold mb-1 flex items-center gap-2">
+            <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"></i>
+            <span id="chartCatTitle"></span>
+          </h3>
+          <p id="chartCatDesc" class="text-xs text-slate-500 dark:text-slate-400 mb-3"></p>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm min-w-0">
+          <h3 class="text-sm sm:text-base font-bold mb-1 flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <span id="chartVerdictTitle"></span>
+          </h3>
+          <p id="chartVerdictDesc" class="text-xs text-slate-500 dark:text-slate-400 mb-3"></p>
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="verdictChart"></canvas>
+          </div>
+        </div>
+      </div>
+      <div id="historyDynamicContent" class="space-y-5"></div>
+    </section>
+
+    <!-- TAB 4: FACT-CHECK QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden animate-fade-in">
+      <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-4 sm:p-7">
+        <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+          <div class="min-w-0">
+            <h2 id="quizHeaderTitle" class="text-lg sm:text-xl font-extrabold text-emerald-950 dark:text-emerald-300"></h2>
+            <p id="quizHeaderDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <span id="quizScoreLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+            <div class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-400" id="quizScoreDisplay">0 / 10</div>
+          </div>
+        </div>
+        <div id="quizBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BOOKMARKS -->
+    <section id="tab-bookmarks" class="tab-panel hidden animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 id="bmHeaderTitle" class="text-lg sm:text-2xl font-extrabold"></h2>
+          <p id="bmHeaderDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+        </div>
+        <button id="clearBookmarksBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200 hover:bg-rose-200 transition">सभी हटाएँ</button>
+      </div>
+      <div id="bookmarksGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
+      <div id="bookmarksEmpty" class="hidden text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 px-4">
+        <i data-lucide="bookmark" class="w-11 h-11 text-slate-400 mx-auto mb-3"></i>
+        <h3 id="bmEmptyTitle" class="text-base sm:text-lg font-bold mb-1"></h3>
+        <p id="bmEmptyDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4"></p>
+        <button id="goToEncyclopediaBtn" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-700 transition">कहानियाँ देखें</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep-Dive Story Detail Modal -->
+  <div id="storyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-5 py-3.5 bg-emerald-950 text-white flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1.5" id="modalBadges"></div>
+          <h2 id="modalTitle" class="text-base sm:text-xl font-extrabold leading-snug break-words"></h2>
+          <p id="modalSub
